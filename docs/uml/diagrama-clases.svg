@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="815" viewBox="0 0 1400 815">
+  <!-- Diagrama de clases UML del patrón Lazy Initialization (El mapa del reino) -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .ley{font-size:12px;fill:#fff;opacity:.9;text-anchor:end}
+      .nom{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+      .est{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .m{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#1f2937}
+      .b{font-weight:700}
+      .etq{font-size:12.5px;font-weight:600;fill:#374151}
+      .ct{font-size:16px;font-weight:700;fill:#1f2937}
+      .cx{font-size:13px;fill:#4b5563}
+      .ico{font-size:30px;text-anchor:middle}
+    </style>
+    <marker id="realizacion" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L19,10 L1,19 Z" fill="#fff" stroke="#374151" stroke-width="1.6"/></marker>
+    <marker id="flecha" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#374151" stroke-width="2.2"/></marker>
+    <marker id="flechaCrea" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B45309" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="1400" height="815" fill="#F3FCF7"/>
+  <rect width="1400" height="84" fill="#047857"/>
+  <text x="36" y="44" class="h1">🗺️ Lazy Initialization · Diagrama de clases</text>
+  <text x="38" y="70" class="h2">Caso de uso: el mapa del reino no se genera al empezar la partida, sino en la primera consulta</text>
+  <text x="1370" y="34" class="ley">−  privado   +  público   ~  paquete   subrayado = static</text>
+  <text x="1370" y="52" class="ley">┄▷ realización   ┄&gt; dependencia «create»/«usa»</text>
+  <text x="1370" y="70" class="ley">──&gt; asociación (campo)</text>
+  <path d="M320 182 L410 182" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <path d="M810 213.8 L920 213.8" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M1145 322 L1145 400" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flechaCrea)"/>
+  <path d="M610 386 L610 522 L920 522" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <g transform="translate(30 140)" filter="url(#sombra)">
+    <rect width="290" height="84" rx="10" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H280 a10 10 0 0 1 10 10 V46 Z" fill="#6B7280"/>
+    <text x="145" y="19" class="est">«cliente» 🎮</text>
+    <text x="145" y="38" class="nom">DemostracionDiferida</text>
+    <text x="14" y="70" class="m" text-decoration="underline">+ ejecutar(): void</text>
+  </g>
+  <g transform="translate(410 140)" filter="url(#sombra)">
+    <rect width="400" height="246" rx="10" fill="#fff" stroke="#0F766E" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H390 a10 10 0 0 1 10 10 V46 Z" fill="#0F766E"/>
+    <text x="200" y="19" class="est">«dueño del recurso» 🧝</text>
+    <text x="200" y="38" class="nom">Partida</text>
+    <text x="14" y="68" class="m">− heroe: String</text>
+    <text x="14" y="88" class="m b">− mapa: Diferido&lt;MapaDelReino&gt;</text>
+    <text x="14" y="108" class="m">− pasosExplorados: int</text>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="14" y="144" class="m">+ Partida(heroe: String)</text>
+    <text x="14" y="166" class="m">+ explorar(): String</text>
+    <rect x="6" y="172" width="388" height="22" rx="5" fill="#D1FAE5"/>
+    <text x="14" y="188" class="m b" style="fill:#064E3B">+ consultarMapa(lugar: String): String</text>
+    <text x="14" y="210" class="m">+ obtenerMapa(): MapaDelReino</text>
+    <text x="14" y="232" class="m">+ mapaYaGenerado(): boolean</text>
+  </g>
+  <g transform="translate(920 140)" filter="url(#sombra)">
+    <rect width="450" height="182" rx="10" fill="#fff" stroke="#047857" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H440 a10 10 0 0 1 10 10 V46 Z" fill="#047857"/>
+    <text x="225" y="19" class="est">«contenedor diferido» ⚡</text>
+    <text x="225" y="38" class="nom">Diferido&lt;T&gt;</text>
+    <text x="14" y="68" class="m">− fabrica: Supplier&lt;? extends T&gt;</text>
+    <text x="14" y="88" class="m b">− valor: T  {volatile}</text>
+    <line x1="0" y1="100" x2="450" y2="100" stroke="#047857" stroke-width="1.5"/>
+    <text x="14" y="124" class="m">+ Diferido(fabrica: Supplier&lt;? extends T&gt;)</text>
+    <rect x="6" y="130" width="438" height="22" rx="5" fill="#D1FAE5"/>
+    <text x="14" y="146" class="m b" style="fill:#064E3B">+ obtener(): T</text>
+    <text x="14" y="168" class="m">+ estaInicializado(): boolean</text>
+  </g>
+  <g transform="translate(920 400)" filter="url(#sombra)">
+    <rect width="450" height="244" rx="10" fill="#fff" stroke="#65A30D" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H440 a10 10 0 0 1 10 10 V46 Z" fill="#65A30D"/>
+    <text x="225" y="19" class="est">«recurso costoso» 🗺️</text>
+    <text x="225" y="38" class="nom">MapaDelReino</text>
+    <text x="14" y="68" class="m" text-decoration="underline">+ LADO: int = 200</text>
+    <text x="14" y="88" class="m">− casillasCartografiadas: int</text>
+    <text x="14" y="108" class="m">− casillasDeMontania: int</text>
+    <text x="14" y="128" class="m">− lugares: Map&lt;String, String&gt;</text>
+    <line x1="0" y1="140" x2="450" y2="140" stroke="#65A30D" stroke-width="1.5"/>
+    <text x="14" y="164" class="m" text-decoration="underline">+ generar(): MapaDelReino</text>
+    <text x="14" y="186" class="m">+ buscar(lugar: String): Optional&lt;String&gt;</text>
+    <text x="14" y="208" class="m">+ obtenerCasillasCartografiadas(): int</text>
+    <text x="14" y="230" class="m">+ obtenerLugares(): List&lt;String&gt;</text>
+  </g>
+  <text x="365" y="174" class="etq" text-anchor="middle">«usa»</text>
+  <text x="865" y="205.8" class="etq" text-anchor="middle">mapa  1</text>
+  <text x="1159" y="372" class="etq" style="fill:#92400E">«create» solo en el primer obtener()</text>
+  <text x="765" y="514" class="etq" text-anchor="middle">«usa» buscar()</text>
+  <g transform="translate(30 675)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#6EE7B7" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#D1FAE5"/><text x="44" y="65" class="ico">⏳</text><text x="86" y="46" class="ct">No se crea antes de tiempo</text><text x="86" y="68" class="cx">La partida guarda cómo generar el mapa,</text><text x="86" y="86" class="cx">pero no lo genera al empezar.</text></g>
+  <g transform="translate(485 675)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#6EE7B7" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#D1FAE5"/><text x="44" y="65" class="ico">♻️</text><text x="86" y="46" class="ct">Una vez creado, se reutiliza</text><text x="86" y="68" class="cx">obtener() devuelve siempre la misma</text><text x="86" y="86" class="cx">instancia: el costo se paga una vez.</text></g>
+  <g transform="translate(940 675)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#6EE7B7" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#D1FAE5"/><text x="44" y="65" class="ico">🔒</text><text x="86" y="46" class="ct">Inicialización protegida</text><text x="86" y="68" class="cx">volatile + synchronized con doble</text><text x="86" y="86" class="cx">verificación: sin duplicados entre hilos.</text></g>
+</svg>
